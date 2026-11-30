@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "notes": "Single glossary for UI, dialogue, signs and story cards. Keep names consistent across all 176 videos.",
+  "characters": {
+    "左锋": { "ru": "Цзо Фэн", "note": "protagonist" },
+    "甜橙": { "ru": "Тянь Чэн", "note": "codename; keep transliteration" },
+    "陈处长": { "ru": "начальник Чэнь", "note": "Chief Chen" },
+    "陈处": { "ru": "начальник Чэнь", "note": "short form" },
+    "陈": { "ru": "Чэнь", "note": "surname" }
+  },
+  "organizations": {
+    "中统局": { "ru": "Центральное бюро", "short": "ЦБ", "note": "Central Bureau" },
+    "中统": { "ru": "Центральное бюро", "short": "ЦБ" },
+    "军统": { "ru": "Бюро военной разведки", "short": "БВР" },
+    "76号": { "ru": "дом 76", "note": "No. 76, Wang Jingwei regime secret service" },
+    "汪伪": { "ru": "правительство Ван Цзинвэя" }
+  },
+  "places": {
+    "上海": { "ru": "Шанхай" },
+    "南京": { "ru": "Нанкин" },
+    "重庆": { "ru": "Чунцин" },
+    "南京路": { "ru": "Нанкин-роуд" },
+    "别墅": { "ru": "вилла" },
+    "后院": { "ru": "задний двор" },
+    "三楼": { "ru": "третий этаж" }
+  },
+  "terms": {
+    "任务失败": { "ru": "Задание провалено" },
+    "任务完成": { "ru": "Задание выполнено" },
+    "接头": { "ru": "связь / встреча" },
+    "暗号": { "ru": "условный сигнал" },
+    "情报": { "ru": "разведданные" },
+    "特工": { "ru": "агент" }
+  }
+}

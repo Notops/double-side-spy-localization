@@ -1,0 +1,3 @@
+dist/
+installer/last-install.json
+__pycache__/
