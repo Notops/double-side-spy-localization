@@ -448,27 +448,79 @@
     }
   }
 
+  const choiceLabels = new WeakMap();
+  const choiceResizeObserver = typeof ResizeObserver === 'function'
+    ? new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const label = choiceLabels.get(entry.target);
+        if (label) fitChoiceLabel(entry.target, label);
+      }
+    })
+    : null;
+
+  function fitChoiceLabel(option, label) {
+    const target = label.element;
+    if (!target.isConnected || !option.getBoundingClientRect().width) return;
+
+    // The visible label can be narrower than the outer choice button.
+    let left = -Infinity;
+    let right = Infinity;
+    for (let box = target; box; box = box.parentElement) {
+      const style = getComputedStyle(box);
+      if (box !== option && style.overflowX === 'visible') continue;
+      const bounds = box.getBoundingClientRect();
+      if (!box.offsetWidth || !box.clientWidth || !bounds.width) continue;
+      const scale = bounds.width / box.offsetWidth;
+      const insetLeft = box.clientLeft + (box === option ? parseFloat(style.paddingLeft) : 0);
+      const insetRight = box === option ? parseFloat(style.paddingRight) : 0;
+      left = Math.max(left, bounds.left + insetLeft * scale + 2);
+      right = Math.min(right, bounds.left + (box.clientLeft + box.clientWidth - insetRight) * scale - 2);
+    }
+    if (right <= left) return;
+
+    target.style.fontSize = label.fontSize;
+    const fontSize = parseFloat(getComputedStyle(target).fontSize);
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    function fits() {
+      const text = range.getBoundingClientRect();
+      return text.left >= left && text.right <= right;
+    }
+    if (fits()) return;
+
+    let low = 1;
+    let high = Math.floor(fontSize);
+    while (low < high) {
+      const size = Math.ceil((low + high) / 2);
+      target.style.fontSize = size + 'px';
+      if (fits()) low = size;
+      else high = size - 1;
+    }
+    target.style.fontSize = low + 'px';
+  }
+
   function fitTextNode(node, value) {
     const el = node.parentElement;
     if (!el) return;
-    if (value === 'Фу Чжитун') {
-      el.style.fontSize = '30px';
-      el.style.whiteSpace = 'nowrap';
-      return;
-    }
+
     // Branch choices have an "index" attribute on their option container.
     const option = el.closest ? el.closest('[index]') : null;
     if (option && /^\d+$/.test(option.getAttribute('index') || '')) {
-      const span = el.tagName === 'SPAN' ? el : el.querySelector('span');
-      const target = span || el;
-      target.style.whiteSpace = 'normal';
-      target.style.lineHeight = '1.08';
-      const len = value.length;
-      if (len > 26) target.style.fontSize = '26px';
-      else if (len > 20) target.style.fontSize = '30px';
-      else if (len > 15) target.style.fontSize = '34px';
-      else if (len > 11) target.style.fontSize = '40px';
-      else target.style.fontSize = '';
+      const target = el.closest('span') || el;
+      let label = choiceLabels.get(option);
+      if (!label || label.element !== target) {
+        label = { element: target, fontSize: target.style.fontSize };
+        choiceLabels.set(option, label);
+        target.style.whiteSpace = 'nowrap';
+        choiceResizeObserver?.observe(option);
+      }
+      fitChoiceLabel(option, label);
+      return;
+    }
+
+    if (value === 'Фу Чжитун') {
+      el.style.fontSize = '30px';
+      el.style.whiteSpace = 'nowrap';
     }
   }
 

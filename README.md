@@ -1,10 +1,10 @@
 # Double Side Spy localization
 
-[Русская версия 0.4.0](https://github.com/Notops/double-side-spy-localization/releases/tag/v0.4.0-ru) · [English edition 0.4.0](https://github.com/Notops/double-side-spy-localization/releases/tag/v0.4.0-en) (machine translated)
+[Русская версия 0.4.2](https://github.com/Notops/double-side-spy-localization/releases/tag/v0.4.2-ru) · [English edition 0.4.2](https://github.com/Notops/double-side-spy-localization/releases/tag/v0.4.2-en) (machine translated)
 
 Russian localization for **Spy Alliance / 谍影成双**: interface, burned-in dialogue, vertical signs and story cards.
 
-> **Status: release 0.4.0.** Cue files are included for all **176 videos**. 23 videos contain no burned-in text and use empty cue arrays. The pack contains **769 subtitle cues**. Chapter 1 (`1000T`–`1002M`) and the pilot videos remain hand-curated; the rest were assembled from the precomputed OCR/translation pass.
+> **Status: release 0.4.2.** Cue files are included for all **176 videos**. 23 videos contain no burned-in text and use empty cue arrays. The pack contains **769 subtitle cues**. Chapter 1 (`1000T`–`1002M`) and the pilot videos remain hand-curated; the rest were assembled from the precomputed OCR/translation pass.
 
 ## What is inside
 
